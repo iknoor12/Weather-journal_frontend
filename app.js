@@ -7,7 +7,6 @@
 // NOTE: New API keys can take 10 minutes to 2 hours to activate!
 const API_KEY = 'cd4b9ab0579860349ae8593cdf47ac94'; // Replace with your actual API key
 const BASE_URL = 'https://api.openweathermap.org/data/2.5';
-// const BACKEND_URL = 'http://localhost:3000';
 const BACKEND_URL = "https://weather-journal-backend-41lc.onrender.com";
 
 // ===== DOM Elements =====
