@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Weather Journal</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-cloud-sun header-icon"></i>
+                <h1 class="title">My Weather Journal</h1>
+                <p class="subtitle">Track weather conditions and build your personal weather diary</p>
+            </div>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="form-container">
+                <div class="input-group">
+                    <i class="fas fa-location-dot input-icon"></i>
+                    <input type="text" id="cityInput" placeholder="Enter city name..." class="city-input">
+                </div>
+                <button id="generateBtn" class="generate-btn">
+                    <i class="fas fa-search"></i>
+                    <span>Generate</span>
+                </button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+        </section>
+
+        <!-- Current Weather Display Section -->
+        <section id="currentWeatherSection" class="current-weather-section hidden">
+            <h2 class="section-title">
+                <i class="fas fa-temperature-high"></i>
+                Current Weather
+            </h2>
+            <div class="current-weather-card">
+                <div class="weather-main">
+                    <div class="city-info">
+                        <h3 id="currentCity" class="city-name"></h3>
+                        <p id="currentDate" class="current-date"></p>
+                    </div>
+                    <div class="temp-display">
+                        <span id="currentTemp" class="temperature"></span>
+                        <span class="temp-unit">°C</span>
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-cloud weather-icon-large"></i>
+                        <p id="currentDescription" class="weather-description"></p>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <p id="currentWind" class="detail-text"></p>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-droplet"></i>
+                        <p id="currentHumidity" class="detail-text"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5-Day Forecast Section -->
+        <section id="forecastSection" class="forecast-section hidden">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-week"></i>
+                5-Day Forecast
+            </h2>
+            <div id="forecastContainer" class="forecast-container">
+                <!-- Forecast cards will be inserted here dynamically -->
+            </div>
+        </section>
+
+        <!-- Journal History Section -->
+        <section class="journal-section">
+            <div class="journal-header">
+                <h2 class="section-title">
+                    <i class="fas fa-book"></i>
+                    Weather Journal History
+                </h2>
+                <button id="clearHistoryBtn" class="clear-btn">
+                    <i class="fas fa-trash"></i>
+                    Clear All
+                </button>
+            </div>
+            <div id="journalContainer" class="journal-container">
+                <p class="empty-message">No weather entries yet. Search for a city to start your journal!</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Fetching weather data...</p>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
